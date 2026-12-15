@@ -58,6 +58,9 @@ class SensitiveDataGuard(hasSensitiveDataInContext: Boolean = false) {
   val hasSensitiveDataInContext: Boolean
     get() = sensitiveDataInContext.get()
 
+  /** Marks user-approved local screen or workspace data for downstream sharing checks. */
+  fun markLocalDataInContext() { sensitiveDataInContext.set(true) }
+
   /**
    * Returns whether a tool may read [type] data, asking the user through [actionChannel] unless
    * they already allowed [type] for this conversation. [details] are the model-supplied parameters
