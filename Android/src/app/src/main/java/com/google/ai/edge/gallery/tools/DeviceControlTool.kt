@@ -2,7 +2,6 @@ package com.google.ai.edge.gallery.tools
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.provider.Settings
 import com.google.ai.edge.gallery.devicecontrol.DeviceNavigationService
 import com.google.ai.edge.litertlm.Tool
@@ -36,7 +35,7 @@ class DeviceControlTool(private val context: Context) : ToolDefinition {
         when (action) {
           "list_apps" -> {
             val query = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-            val apps = context.packageManager.queryIntentActivities(query, PackageManager.ResolveInfoFlags.of(0))
+            val apps = context.packageManager.queryIntentActivities(query, 0)
               .map { "${it.loadLabel(context.packageManager)}: ${it.activityInfo.packageName}" }
               .distinct().sorted().take(200)
             mapOf("apps" to apps.joinToString("\n"))
