@@ -22,6 +22,7 @@ import com.google.ai.edge.gallery.proto.Skill
 import com.google.ai.edge.gallery.skills.SkillsProvider
 import com.google.ai.edge.gallery.tools.CallJsSkillResultImage
 import com.google.ai.edge.gallery.tools.CallJsSkillResultWebview
+import com.google.ai.edge.gallery.tools.DeviceControlTool
 import com.google.ai.edge.gallery.tools.LoadSkillTool
 import com.google.ai.edge.gallery.tools.RunIntentTool
 import com.google.ai.edge.gallery.tools.RunJsTool
@@ -99,8 +100,10 @@ open class AgentToolsImpl : AgentTools {
     RunIntentTool(context = context, skillsProvider = delegatingSkillsProvider)
   }
 
+  private val deviceControlTool by lazy { DeviceControlTool(context) }
+
   override fun getAvailableTools(): List<ToolDefinition> {
-    return listOf(loadSkillTool, runMcpTool, runJsTool, runIntentTool) + activeTools
+    return listOf(loadSkillTool, runMcpTool, runJsTool, runIntentTool, deviceControlTool) + activeTools
   }
 
   override fun registerTool(tool: ToolDefinition) {
