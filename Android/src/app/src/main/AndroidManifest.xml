@@ -197,6 +197,8 @@
         <uses-native-library android:name="libedgetpu_litert.so" android:required="false" />
         <uses-native-library android:name="libedgetpu_util.so" android:required="false"/>
         <uses-native-library android:name="libedgetpu_client.google.so" android:required="false"/>
+        <activity android:name="com.google.ai.edge.gallery.devicecontrol.WorkspaceActivity"
+            android:exported="false" android:label="Edge Agent fichiers" />
         <service
             android:name="com.google.ai.edge.gallery.devicecontrol.DeviceNavigationService"
             android:label="Edge Agent navigation"
