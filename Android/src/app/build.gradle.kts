@@ -36,8 +36,8 @@ android {
     applicationId = "com.s00r1.edgeagent"
     minSdk = 31
     targetSdk = 37
-    versionCode = 60
-    versionName = "1.0.25-agent.0.1"
+    versionCode = 61
+    versionName = "1.0.25-agent.0.2"
 
     // Needed for HuggingFace auth workflows.
     // Use the scheme of the "Redirect URLs" in HuggingFace app.
