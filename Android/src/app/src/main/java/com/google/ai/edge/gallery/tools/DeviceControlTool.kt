@@ -30,10 +30,10 @@ class DeviceControlTool(private val context: Context) : ToolDefinition {
 
   @Tool(description = "Open an installed app or Android settings, list launcher apps, or navigate home/back/recents. Each call needs user confirmation.")
   fun deviceControl(
-    @ToolParam(description = "One of: list_apps, open_app, settings, wifi, bluetooth, accessibility_settings, home, back, recents") action: String,
+    @ToolParam(description = "One of: list_apps, open_app, settings, wifi, bluetooth, accessibility_settings, workspace, home, back, recents") action: String,
     @ToolParam(description = "Exact package name for open_app; empty string for other actions.") packageName: String,
   ): Map<String, String> = runBlocking {
-    val allowed = setOf("list_apps", "open_app", "settings", "wifi", "bluetooth", "accessibility_settings", "home", "back", "recents")
+    val allowed = setOf("list_apps", "open_app", "settings", "wifi", "bluetooth", "accessibility_settings", "workspace", "home", "back", "recents")
     if (action !in allowed) return@runBlocking mapOf("error" to "Unsupported action")
     if (action == "open_app" && !packageName.matches(Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+"))) {
       return@runBlocking mapOf("error" to "Invalid package name")
@@ -66,6 +66,7 @@ class DeviceControlTool(private val context: Context) : ToolDefinition {
               "wifi" -> Intent(Settings.ACTION_WIFI_SETTINGS)
               "bluetooth" -> Intent(Settings.ACTION_BLUETOOTH_SETTINGS)
               "accessibility_settings" -> Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+              "workspace" -> Intent(context, com.google.ai.edge.gallery.devicecontrol.WorkspaceActivity::class.java)
               else -> null
             }
             if (intent == null) mapOf("error" to "App not found or unavailable")
