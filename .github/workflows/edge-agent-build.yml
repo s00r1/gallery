@@ -2,9 +2,9 @@ name: Edge Agent Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [edge-agent-v0.1]
+    branches: [edge-agent-standard-v0.3]
 concurrency:
-  group: edge-agent-build
+  group: edge-agent-standard-build
   cancel-in-progress: true
 permissions:
   contents: read
@@ -29,11 +29,18 @@ jobs:
           test -n "$APK"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$APKSIGNER" verify --verbose "$APK"
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml > manifest-audit.txt
+          if grep -Eq 'BIND_ACCESSIBILITY_SERVICE|BIND_NOTIFICATION_LISTENER_SERVICE|android.permission.READ_SMS|android.permission.RECEIVE_SMS' manifest-audit.txt; then
+            echo "Unexpected sensitive capability in Standard APK"
+            exit 1
+          fi
           mkdir -p dist
-          cp "$APK" dist/Edge-Agent-v0.2.apk
-          sha256sum dist/Edge-Agent-v0.2.apk > dist/SHA256SUMS.txt
+          cp manifest-audit.txt dist/
+          cp "$APK" dist/Edge-Agent-Standard-v0.3.apk
+          sha256sum dist/Edge-Agent-Standard-v0.3.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: edge-agent-v0.2
+          name: edge-agent-standard-v0.3
           path: dist/
           if-no-files-found: error
